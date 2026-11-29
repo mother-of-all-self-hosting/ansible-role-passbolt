@@ -145,6 +145,9 @@
     mode: "0644"
   register: passbolt_systemd_service_result
 
+- name: Determine whether Passbolt container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether Passbolt needs a restart
   ansible.builtin.set_fact:
     passbolt_restart_necessary: >-
@@ -155,4 +158,5 @@
         or passbolt_network_creation_result_ansible_module.changed | default(false)
         or passbolt_network_creation_result_command.changed | default(false)
         or passbolt_systemd_service_result.changed | default(false)
+        or passbolt_container_stale | bool
       }}
