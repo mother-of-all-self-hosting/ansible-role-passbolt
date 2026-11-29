@@ -124,7 +124,7 @@
         name: "{{ passbolt_container_network }}"
         driver: bridge
         driver_options: "{{ devture_systemd_docker_base_container_networks_driver_options }}"
-      register: passbolt_network_creation_result
+      register: passbolt_network_creation_result_ansible_module
 
     - name: Ensure Passbolt container network is created via ansible.builtin.command
       when: devture_systemd_docker_base_container_network_creation_method == 'command'
@@ -134,9 +134,9 @@
           {% if devture_systemd_docker_base_ipv6_enabled %}--ipv6{% endif %}
           {{ devture_systemd_docker_base_container_networks_driver_options_string }}
           {{ passbolt_container_network }}
-      register: passbolt_network_creation_result
-      changed_when: passbolt_network_creation_result.rc == 0
-      failed_when: passbolt_network_creation_result.rc != 0 and 'already exists' not in passbolt_network_creation_result.stderr
+      register: passbolt_network_creation_result_command
+      changed_when: passbolt_network_creation_result_command.rc == 0
+      failed_when: passbolt_network_creation_result_command.rc != 0 and 'already exists' not in passbolt_network_creation_result_command.stderr
 
 - name: Ensure Passbolt systemd service is present
   ansible.builtin.template:
