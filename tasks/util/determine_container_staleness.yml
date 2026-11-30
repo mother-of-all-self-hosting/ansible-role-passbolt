@@ -59,6 +59,8 @@
       loop:
         - "{{ passbolt_base_path }}/env"
         - "{{ passbolt_base_path }}/labels"
+        - "{{ passbolt_base_path }}/passwd"
+        - "{{ passbolt_base_path }}/php.ini"
         - "{{ devture_systemd_docker_base_systemd_path }}/{{ passbolt_identifier }}.service"
 
 - name: Determine whether Passbolt container is stale
