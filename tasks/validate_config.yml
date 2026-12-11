@@ -14,6 +14,13 @@
     - passbolt_uid
     - passbolt_gid
 
+- name: Fail if Passbolt architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ passbolt_architecture }}`) which is not currently supported.
+      This Passbolt role also does not support self-building yet, so it's not possible to make use of it.
+  when: "passbolt_architecture not in ['amd64', 'arm32', 'arm64']"
+
 - name: Fail if Passbolt database type invalid
   ansible.builtin.fail:
     msg: >-

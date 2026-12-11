@@ -20,6 +20,8 @@ passbolt_data_path: "{{ passbolt_base_path }}/data"
 # renovate: datasource=docker depName=passbolt/passbolt versioning=semver
 passbolt_version: 5.19.0-1
 
+passbolt_architecture: amd64
+
 passbolt_uid: ""
 passbolt_gid: ""
 
