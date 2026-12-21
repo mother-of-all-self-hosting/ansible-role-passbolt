@@ -115,7 +115,6 @@ passbolt_container_labels_traefik_additional_response_headers: "{{ passbolt_cont
 passbolt_container_labels_traefik_additional_response_headers_auto: |
   {{
     {}
-    | combine ({'X-XSS-Protection': passbolt_http_header_xss_protection} if passbolt_http_header_xss_protection else {})
     | combine ({'X-Content-Type-Options': passbolt_http_header_content_type_options} if passbolt_http_header_content_type_options else {})
     | combine ({'Content-Security-Policy': passbolt_http_header_content_security_policy} if passbolt_http_header_content_security_policy else {})
     | combine ({'Permissions-Policy': passbolt_http_header_permissions_policy} if passbolt_http_header_permissions_policy else {})
@@ -170,14 +169,6 @@ passbolt_container_extra_arguments_custom: []
 passbolt_process_extra_arguments: "{{ passbolt_process_extra_arguments_auto + passbolt_process_extra_arguments_custom }}"
 passbolt_process_extra_arguments_auto: []
 passbolt_process_extra_arguments_custom: []
-
-# Specifies the value of the `X-XSS-Protection` header
-# Stops pages from loading when they detect reflected cross-site scripting (XSS) attacks.
-#
-# Learn more about it is here:
-# - https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-XSS-Protection
-# - https://portswigger.net/web-security/cross-site-scripting/reflected
-passbolt_http_header_xss_protection: "1; mode=block"
 
 # Specifies the value of the `X-Content-Type-Options` header.
 # See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options
